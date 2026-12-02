@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MakerPulse Setup Guide</title>
+<meta name="description" content="How to flash your MakerPulse and connect it to your Wi-Fi at home. Step by step, with fixes for common problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f0;--surface:#e9ecdf;--card:#fff;--ink:#1c2318;--muted:#5e6755;--line:#d8ddcb;--orange:#F26B21;--orange-text:#d9530d;--green:#2f6b3a;--red-bg:#fbe9e4;--warn-bg:#fff3e8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--orange-text);text-underline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:500;font-size:15px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.back{font-size:13px;font-weight:500;color:var(--ink)}
+header{padding:56px 0 24px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--orange-text)}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:12px 0 14px}
+h2{font-size:clamp(24px,4.4vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.lead{font-size:17px;color:var(--muted);max-width:560px}
+section{padding:44px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tabs a{font-size:13px;font-weight:500;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink)}
+.tabs a:hover{border-color:var(--orange)}
+.need{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.need div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.need b{display:block;font-size:15px}
+.need span{font-size:13.5px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.card .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--orange);color:var(--ink)}
+.card.v2 .tag{background:var(--ink);color:#fff}
+.card h3{margin:12px 0 8px}
+.card ul{padding-left:18px;color:var(--muted);font-size:15px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;background:var(--orange);color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--orange)}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.part{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:999px;color:#fff;background:var(--orange-text);margin-bottom:12px}
+.part.b{background:var(--green)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin-top:22px;display:grid;gap:14px}
+ol.steps>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px 20px 70px}
+ol.steps>li::before{content:counter(s);position:absolute;left:20px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:16px}
+.b ol.steps>li::before,ol.steps.b>li::before{background:var(--green);color:#fff}
+ol.steps h3{margin-bottom:6px}
+ol.steps p,ol.steps li li,ol.steps ul{font-size:15.5px}
+ol.steps ul{padding-left:18px;margin-top:6px;color:var(--ink)}
+ol.steps ul li{margin:4px 0}
+.pill{display:inline-block;font-size:.92em;font-weight:500;padding:1px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.note{margin-top:12px;padding:12px 16px;border-radius:14px;background:var(--warn-bg);border-left:4px solid var(--orange);font-size:14.5px}
+.note.stop{background:var(--red-bg);border-left-color:#c0392b}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--orange-text);font-weight:500}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 16px;font-size:15px;color:var(--muted)}
+details p b{color:var(--ink)}
+footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
+.wide{border-top:1px solid var(--line)}
+@media(max-width:640px){.need,.cards,.two{grid-template-columns:1fr}ol.steps>li{padding:20px 18px 20px 62px}ol.steps>li::before{left:14px}header{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="logo" href="../">MakerPulse</a><a class="back" href="../">← Back to site</a></div></nav>
+
+<main>
+<header><div class="wrap">
+  <p class="eyebrow">Setup guide</p>
+  <h1>Set up your MakerPulse.</h1>
+  <p class="lead">Flash it once, then connect it to Wi-Fi anywhere. Most people finish in about 15 minutes.</p>
+  <div class="tabs">
+    <a href="#first-time">A · First-time setup</a>
+    <a href="#home">B · Connect at home</a>
+    <a href="#settings">Settings page</a>
+    <a href="#help">Something not working?</a>
+  </div>
+</div></header>
+
+<section class="wide"><div class="wrap">
+  <h2>What you need</h2>
+  <div class="need">
+    <div><b>Your MakerPulse</b><span>Version 1 or Version 2</span></div>
+    <div><b>The kit's USB data cable</b><span>Use the same cable from your kit</span></div>
+    <div><b>A laptop or desktop</b><span>With Chrome or Edge</span></div>
+    <div><b>Wi-Fi name and password</b><span>A 2.4 GHz network</span></div>
+  </div>
+  <div class="note stop"><b>Chrome or Edge on a laptop or desktop only.</b> The setup site talks to your board through the USB cable. It does not work in Safari, Firefox, or on phones and tablets.</div>
+</div></section>
+
+<section class="wide"><div class="wrap">
+  <h2>Which MakerPulse do I have?</h2>
+  <p class="lead">Look at which way the board's USB-C port faces inside the case. Each version has its own setup site.</p>
+  <div class="cards">
+    <div class="card"><span class="tag">Version 1</span><h3>USB-C port faces up</h3>
+      <ul><li>The port is at the top of the case.</li><li>The cable plugs straight into the top.</li><li>No L connector in the kit.</li></ul>
+      <a class="btn" href="https://theyoungmaker.github.io/MakerPulse/">Open Version 1 setup site</a></div>
+    <div class="card v2"><span class="tag">Version 2</span><h3>USB-C port faces down</h3>
+      <ul><li>The port is at the bottom, in the plinth base.</li><li>The kit has a small <b>USB-C L connector</b>. It goes into the board from underneath, and the kit cable plugs into it.</li></ul>
+      <a class="btn" href="https://theyoungmaker.github.io/MakerPulseV2/">Open Version 2 setup site</a></div>
+  </div>
+</div></section>
+
+<section id="first-time" class="wide"><div class="wrap">
+  <span class="part">Part A</span>
+  <h2>Flash your MakerPulse</h2>
+  <p class="lead">First time only, usually done in class. "Flashing" puts the MakerPulse program on your board. About 10 to 15 minutes.</p>
+  <ol class="steps">
+    <li><h3>Plug in and open the setup site</h3>
+      <ul>
+        <li>Use the <b>USB data cable from your kit</b>. Other cables may only charge.</li>
+        <li><b>Version 1:</b> plug the cable into the port at the top.</li>
+        <li><b>Version 2:</b> check the L connector is pushed into the board from underneath, then plug the cable into the L connector.</li>
+        <li>Plug the other end into your laptop. The screen should light up.</li>
+        <li>In Chrome or Edge, open your version's setup site (above) and click <span class="pill">Connect and Flash MakerPulse</span>.</li>
+      </ul></li>
+    <li><h3>Pick your board's port</h3>
+      <p>A pop-up asks to connect to a serial port.</p>
+      <ul>
+        <li>Choose the port that starts with <span class="pill">USB Serial</span>. On Windows it may say <i>USB-SERIAL CH340 (COM3)</i>.</li>
+        <li>Click <span class="pill">Connect</span>.</li>
+      </ul>
+      <div class="note">Ignore ports like <i>cu.Bluetooth-Incoming-Port</i> or <i>cu.debug-console</i>. No USB Serial port? See <a href="#help">Something not working?</a></div></li>
+    <li><h3>Click Install MakerPulse</h3>
+      <p>Click <span class="pill">Install MakerPulse</span>. If it asks you to confirm, click <span class="pill">Install</span> again. You don't need <span class="pill">Logs &amp; Console</span>.</p></li>
+    <li><h3>Wait while it flashes</h3>
+      <p>It says Installing, then Erasing, then a percentage counts up to 100%. This takes about 2 minutes.</p>
+      <div class="note stop"><b>Don't unplug the cable</b>, and keep this tab open and on screen until it finishes.</div></li>
+    <li><h3>Installation complete</h3>
+      <p>You'll see a party popper and "Installation complete!". Click <span class="pill">Next</span>.</p></li>
+    <li><h3>Connect to Wi-Fi</h3>
+      <ul>
+        <li><b>Network:</b> click the ▼ arrow and pick your Wi-Fi.</li>
+        <li><b>Password:</b> type your Wi-Fi password.</li>
+        <li>Click <span class="pill">Connect</span> (not <i>Skip</i>).</li>
+      </ul>
+      <div class="note"><b>2.4 GHz Wi-Fi only.</b> MakerPulse can't see 5 GHz-only networks. Your Wi-Fi details are saved, so it reconnects by itself after a restart.</div></li>
+    <li><h3>Done! Visit your device</h3>
+      <p>You'll see "Device connected to the network!". Give MakerPulse a moment to download the time and weather, then click <span class="pill">Visit Device</span> to open its settings page, or <span class="pill">Skip</span>.</p>
+      <div class="note"><b>Version 2:</b> if the screen is upside down, open the settings page and set <b>Screen orientation</b> to <b>USB on bottom</b>. No re-flash needed.</div></li>
+  </ol>
+</div></section>
+
+<section id="home" class="wide"><div class="wrap b">
+  <span class="part b">Part B</span>
+  <h2>Connect MakerPulse to your Wi-Fi at home</h2>
+  <p class="lead">MakerPulse remembers the Wi-Fi it was set up on, for example your school's. At home it needs your home Wi-Fi instead. The program is already on the board, so you <b>don't</b> flash it again. About 5 minutes.</p>
+  <ol class="steps b">
+    <li><h3>Plug in and open your setup site</h3>
+      <p>Plug MakerPulse into your laptop the same way as in class. Open your version's setup site in Chrome or Edge and click <span class="pill">Connect and Flash MakerPulse</span>. It won't flash anything unless you choose Install.</p></li>
+    <li><h3>Pick the USB Serial port</h3>
+      <p>Click the port that starts with <span class="pill">USB Serial</span> (Windows may show <i>USB-SERIAL CH340 (COM…)</i>), then click <span class="pill">Connect</span>. Because the program is already installed, you'll see a menu of options.</p></li>
+    <li><h3>Choose Change Wi-Fi</h3>
+      <p>Click <span class="pill">Change Wi-Fi</span> (on some boards <span class="pill">Connect to Wi-Fi</span>). <b>Don't click</b> <span class="pill">Update MakerPulse</span>, because that flashes the board again.</p>
+      <div class="note stop"><b>No Change Wi-Fi or Visit Device option?</b> If the box only shows <span class="pill">Install MakerPulse</span>, don't install again. Unplug and plug back in, or click the ✕ at the top right of the box, then click <span class="pill">Connect and Flash MakerPulse</span> again and pick the port.</div></li>
+    <li><h3>Pick your home Wi-Fi</h3>
+      <ul>
+        <li><b>Network:</b> click the ▼ and choose your home Wi-Fi.</li>
+        <li><b>Password:</b> type your home Wi-Fi password.</li>
+        <li>Click <span class="pill">Connect</span>, then wait for "Device connected to the network!".</li>
+      </ul>
+      <div class="note"><b>Can't see your network?</b> It must be 2.4 GHz. Many home routers have both bands. Ask a parent which one is 2.4 GHz (its name may end in "-2.4G").</div></li>
+    <li><h3>Check it works, then unplug</h3>
+      <p>Click <span class="pill">Visit Device</span> or <span class="pill">Skip</span>. The screen shows the time and weather once it is online. Then unplug it from the laptop and power it from any USB charger, using the kit cable (and the L connector on Version 2). It reconnects to your home Wi-Fi by itself.</p></li>
+  </ol>
+</div></section>
+
+<section id="settings" class="wide"><div class="wrap">
+  <h2>Open your settings page at home</h2>
+  <p class="lead">MakerPulse runs its own little website. It only opens on a laptop or phone that is on the <b>same Wi-Fi</b> as MakerPulse.</p>
+  <div class="two">
+    <div class="card"><h3>From MakerPulse itself</h3>
+      <ul><li>Tap the <b>Status</b> tab on the MakerPulse screen.</li><li>Read the <b>IP address</b>, for example 192.168.1.42.</li><li>Type it into the browser on any laptop or phone on the same Wi-Fi. No cable needed.</li></ul></div>
+    <div class="card"><h3>From the setup site</h3>
+      <ul><li>Plug in, open your setup site, click <span class="pill">Connect and Flash MakerPulse</span> and pick the port.</li><li>Click <span class="pill">Visit Device</span>.</li><li>No Visit Device? Unplug and replug, or click ✕ and connect again.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="help" class="wide"><div class="wrap">
+  <h2>Something not working?</h2>
+  <p class="lead">Find your problem and try the fix.</p>
+  <div style="margin-top:22px">
+    <details><summary>The button does nothing, or says the browser isn't supported</summary><p>Use <b>Chrome or Edge on a laptop or desktop</b>. Safari, Firefox and phones won't work.</p></details>
+    <details><summary>Screen stays dark, or no "USB Serial" port in the list</summary><p>Use the <b>USB data cable from your kit</b>, because other cables may only charge. On Version 2, check the L connector is pushed fully into the board. Try another USB port on the laptop, and close other programs using the board (like Arduino IDE). On Windows, the USB driver may need to install first, which is usually automatic.</p></details>
+    <details><summary>Flashing stops part-way</summary><p>Unplug, plug back in and try again. If it still won't connect, hold the <b>BOOT</b> button while you click Connect, and let go when "Erasing" appears.</p></details>
+    <details><summary>Already flashed, but only "Install MakerPulse" shows (no Change Wi-Fi or Visit Device)</summary><p><b>Don't install again.</b> Unplug MakerPulse and plug it back in, or click the ✕ on the box. Then click Connect and Flash MakerPulse again and pick the port. The options should now appear.</p></details>
+    <details><summary>My Wi-Fi isn't in the list</summary><p>It must be a <b>2.4 GHz</b> network. On a phone hotspot, turn on <i>Maximise Compatibility</i> (iPhone) or the 2.4 GHz band (Android).</p></details>
+    <details><summary>Screen shows a Wi-Fi error</summary><p>Check the password and that it's a 2.4 GHz network, then do <a href="#home">Part B</a> again.</p></details>
+    <details><summary>Version 2 screen is upside down</summary><p>On the settings page, set <b>Screen orientation</b> to <b>USB on bottom</b>.</p></details>
+    <details><summary>Settings page won't open</summary><p>Make sure your laptop or phone is on the <b>same Wi-Fi</b> as MakerPulse, and check the IP address on the Status tab.</p></details>
+    <details><summary>Not sure which version I have</summary><p>USB-C port facing <b>up</b> (cable plugs into the top) is Version 1. USB-C port facing <b>down</b> with an <b>L connector</b> in the kit is Version 2.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Built by The Young Maker · <a href="https://theyoungmaker.com">theyoungmaker.com</a></div></footer>
+</body>
+</html>
