@@ -539,8 +539,8 @@ renderCart();
 
 (function(){
   const sec=document.getElementById('customers'),g=document.getElementById('custGrid');
-  const names=['Carlos','Isaiah','Emelie','Jarrett','Nathan','John','Fuhua Secondary','Fuhua Secondary'];
-  Promise.all(Array.from({length:12},(_,k)=>new Promise(r=>{const im=new Image();im.onload=()=>r([k,im]);im.onerror=()=>r(null);im.src='images/customers/'+(k+1)+'.jpg'}))).then(a=>{
+  const names=['Carlos','Isaiah','Emelie','Jarrett','Nathan','John','Fuhua Secondary','Fuhua Secondary','En Nuo','Tristan','Pearl','Enhao','Clover'];
+  Promise.all(Array.from({length:40},(_,k)=>new Promise(r=>{const im=new Image();im.onload=()=>r([k,im]);im.onerror=()=>r(null);im.src='images/customers/'+(k+1)+'.jpg'}))).then(a=>{
     const ok=a.filter(Boolean);if(!ok.length)return;
     const cards=ok.map(([k,im])=>{const nm=names[k]||'MakerPulse customer';im.alt='Photo from '+nm;im.loading='lazy';const f=document.createElement('figure');f.className='cphoto';f.appendChild(im);const c=document.createElement('figcaption');c.className='cap';c.innerHTML='<b>'+nm+'</b>';f.appendChild(c);return f});
     const PAGE=6,more=document.getElementById('cmore');let shown=0;
