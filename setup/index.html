@@ -65,6 +65,14 @@ details p{padding:0 0 16px;font-size:15px;color:var(--muted)}
 details p b{color:var(--ink)}
 footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
 .wide{border-top:1px solid var(--line)}
+.shot{margin:16px 0 0}
+.shot img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.shot figcaption{margin-top:8px;font-size:13.5px;font-weight:500;color:var(--orange-text)}
+.shots{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.shots .shot{flex:0 1 auto}
+.vimg{display:block;height:130px;width:auto;margin:0 0 14px}
+.lconn{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:6px}
+
 @media(max-width:640px){.need,.cards,.two{grid-template-columns:1fr}ol.steps>li{padding:20px 18px 20px 62px}ol.steps>li::before{left:14px}header{padding-top:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -101,11 +109,11 @@ footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
   <h2>Which MakerPulse do I have?</h2>
   <p class="lead">Look at which way the board's USB-C port faces inside the case. Each version has its own setup site.</p>
   <div class="cards">
-    <div class="card"><span class="tag">Version 1</span><h3>USB-C port faces up</h3>
+    <div class="card"><img class="vimg" src="img/v1.jpg" alt="Version 1: USB-C cable plugs into the top" width="206" height="300" loading="lazy"><span class="tag">Version 1</span><h3>USB-C port faces up</h3>
       <ul><li>The port is at the top of the case.</li><li>The cable plugs straight into the top.</li><li>No L connector in the kit.</li></ul>
       <a class="btn" href="https://theyoungmaker.github.io/MakerPulse/">Open Version 1 setup site</a></div>
-    <div class="card v2"><span class="tag">Version 2</span><h3>USB-C port faces down</h3>
-      <ul><li>The port is at the bottom, in the plinth base.</li><li>The kit has a small <b>USB-C L connector</b>. It goes into the board from underneath, and the kit cable plugs into it.</li></ul>
+    <div class="card v2"><img class="vimg" src="img/v2.jpg" alt="Version 2: cable plugs into the bottom, through the plinth base" width="266" height="300" loading="lazy"><span class="tag">Version 2</span><h3>USB-C port faces down</h3>
+      <ul><li>The port is at the bottom, in the plinth base.</li><li>The kit has a small <b>USB-C L connector</b>. It goes into the board from underneath, and the kit cable plugs into it.</li></ul><img class="lconn" src="img/lconnector.jpg" alt="The USB-C L connector from the Version 2 kit" width="420" height="270" loading="lazy">
       <a class="btn" href="https://theyoungmaker.github.io/MakerPulseV2/">Open Version 2 setup site</a></div>
   </div>
 </div></section>
@@ -122,31 +130,31 @@ footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
         <li><b>Version 2:</b> check the L connector is pushed into the board from underneath, then plug the cable into the L connector.</li>
         <li>Plug the other end into your laptop. The screen should light up.</li>
         <li>In Chrome or Edge, open your version's setup site (above) and click <span class="pill">Connect and Flash MakerPulse</span>.</li>
-      </ul></li>
+      </ul><figure class="shot"><img src="img/step1.jpg" alt="The setup site with the Connect and Flash MakerPulse button highlighted in orange" width="560" height="308" loading="lazy"><figcaption>Click the orange button.</figcaption></figure></li>
     <li><h3>Pick your board's port</h3>
       <p>A pop-up asks to connect to a serial port.</p>
       <ul>
         <li>Choose the port that starts with <span class="pill">USB Serial</span>. On Windows it may say <i>USB-SERIAL CH340 (COM3)</i>.</li>
         <li>Click <span class="pill">Connect</span>.</li>
       </ul>
-      <div class="note">Ignore ports like <i>cu.Bluetooth-Incoming-Port</i> or <i>cu.debug-console</i>. No USB Serial port? See <a href="#help">Something not working?</a></div></li>
+      <div class="note">Ignore ports like <i>cu.Bluetooth-Incoming-Port</i> or <i>cu.debug-console</i>. No USB Serial port? See <a href="#help">Something not working?</a></div><figure class="shot"><img src="img/step2.jpg" alt="The serial port pop-up with USB Serial and the Connect button highlighted" width="445" height="450" loading="lazy"><figcaption>Pick USB Serial, then click Connect.</figcaption></figure></li>
     <li><h3>Click Install MakerPulse</h3>
-      <p>Click <span class="pill">Install MakerPulse</span>. If it asks you to confirm, click <span class="pill">Install</span> again. You don't need <span class="pill">Logs &amp; Console</span>.</p></li>
+      <p>Click <span class="pill">Install MakerPulse</span>. If it asks you to confirm, click <span class="pill">Install</span> again. You don't need <span class="pill">Logs &amp; Console</span>.</p><figure class="shot"><img src="img/step3.jpg" alt="The MakerPulse box with Install MakerPulse highlighted" width="340" height="255" loading="lazy"><figcaption>Click Install MakerPulse.</figcaption></figure></li>
     <li><h3>Wait while it flashes</h3>
       <p>It says Installing, then Erasing, then a percentage counts up to 100%. This takes about 2 minutes.</p>
-      <div class="note stop"><b>Don't unplug the cable</b>, and keep this tab open and on screen until it finishes.</div></li>
+      <div class="note stop"><b>Don't unplug the cable</b>, and keep this tab open and on screen until it finishes.</div><figure class="shot"><img src="img/step4.jpg" alt="The Installing box with a percentage counting up" width="365" height="275" loading="lazy"><figcaption>Wait for 100 percent. Do not unplug.</figcaption></figure></li>
     <li><h3>Installation complete</h3>
-      <p>You'll see a party popper and "Installation complete!". Click <span class="pill">Next</span>.</p></li>
+      <p>You'll see a party popper and "Installation complete!". Click <span class="pill">Next</span>.</p><figure class="shot"><img src="img/step5.jpg" alt="The Installation complete box with Next highlighted" width="315" height="240" loading="lazy"><figcaption>Click Next.</figcaption></figure></li>
     <li><h3>Connect to Wi-Fi</h3>
       <ul>
         <li><b>Network:</b> click the ▼ arrow and pick your Wi-Fi.</li>
         <li><b>Password:</b> type your Wi-Fi password.</li>
         <li>Click <span class="pill">Connect</span> (not <i>Skip</i>).</li>
       </ul>
-      <div class="note"><b>2.4 GHz Wi-Fi only.</b> MakerPulse can't see 5 GHz-only networks. Your Wi-Fi details are saved, so it reconnects by itself after a restart.</div></li>
+      <div class="note"><b>2.4 GHz Wi-Fi only.</b> MakerPulse can't see 5 GHz-only networks. Your Wi-Fi details are saved, so it reconnects by itself after a restart.</div><figure class="shot"><img src="img/step6.jpg" alt="The Configure Wi-Fi box with the Network field and Connect button highlighted" width="420" height="360" loading="lazy"><figcaption>Pick your Wi-Fi, type the password, then click Connect.</figcaption></figure></li>
     <li><h3>Done! Visit your device</h3>
       <p>You'll see "Device connected to the network!". Give MakerPulse a moment to download the time and weather, then click <span class="pill">Visit Device</span> to open its settings page, or <span class="pill">Skip</span>.</p>
-      <div class="note"><b>Version 2:</b> if the screen is upside down, open the settings page and set <b>Screen orientation</b> to <b>USB on bottom</b>. No re-flash needed.</div></li>
+      <div class="note"><b>Version 2:</b> if the screen is upside down, open the settings page and set <b>Screen orientation</b> to <b>USB on bottom</b>. No re-flash needed.</div><div class="shots"><figure class="shot"><img src="img/step7.jpg" alt="The Device connected box with Visit Device highlighted" width="310" height="300" loading="lazy"><figcaption>Click Visit Device.</figcaption></figure><figure class="shot"><img src="img/device.jpg" alt="A MakerPulse screen showing the time, weather and tabs" width="410" height="600" loading="lazy"><figcaption>Your MakerPulse screen.</figcaption></figure></div></li>
   </ol>
 </div></section>
 
@@ -156,19 +164,19 @@ footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
   <p class="lead">MakerPulse remembers the Wi-Fi it was set up on, for example your school's. At home it needs your home Wi-Fi instead. The program is already on the board, so you <b>don't</b> flash it again. About 5 minutes.</p>
   <ol class="steps b">
     <li><h3>Plug in and open your setup site</h3>
-      <p>Plug MakerPulse into your laptop the same way as in class. Open your version's setup site in Chrome or Edge and click <span class="pill">Connect and Flash MakerPulse</span>. It won't flash anything unless you choose Install.</p></li>
+      <p>Plug MakerPulse into your laptop the same way as in class. Open your version's setup site in Chrome or Edge and click <span class="pill">Connect and Flash MakerPulse</span>. It won't flash anything unless you choose Install.</p><figure class="shot"><img src="img/step1.jpg" alt="The setup site with the Connect and Flash MakerPulse button highlighted in orange" width="560" height="308" loading="lazy"><figcaption>Click the orange button.</figcaption></figure></li>
     <li><h3>Pick the USB Serial port</h3>
-      <p>Click the port that starts with <span class="pill">USB Serial</span> (Windows may show <i>USB-SERIAL CH340 (COM…)</i>), then click <span class="pill">Connect</span>. Because the program is already installed, you'll see a menu of options.</p></li>
+      <p>Click the port that starts with <span class="pill">USB Serial</span> (Windows may show <i>USB-SERIAL CH340 (COM…)</i>), then click <span class="pill">Connect</span>. Because the program is already installed, you'll see a menu of options.</p><figure class="shot"><img src="img/step2.jpg" alt="The serial port pop-up with USB Serial and the Connect button highlighted" width="445" height="450" loading="lazy"><figcaption>Pick USB Serial, then click Connect.</figcaption></figure></li>
     <li><h3>Choose Change Wi-Fi</h3>
       <p>Click <span class="pill">Change Wi-Fi</span> (on some boards <span class="pill">Connect to Wi-Fi</span>). <b>Don't click</b> <span class="pill">Update MakerPulse</span>, because that flashes the board again.</p>
-      <div class="note stop"><b>No Change Wi-Fi or Visit Device option?</b> If the box only shows <span class="pill">Install MakerPulse</span>, don't install again. Unplug and plug back in, or click the ✕ at the top right of the box, then click <span class="pill">Connect and Flash MakerPulse</span> again and pick the port.</div></li>
+      <figure class="shot"><img src="img/partb3.jpg" alt="The MakerPulse menu with Change Wi-Fi highlighted" width="315" height="425" loading="lazy"><figcaption>Click Change Wi-Fi.</figcaption></figure><div class="note stop"><b>No Change Wi-Fi or Visit Device option?</b> If the box only shows <span class="pill">Install MakerPulse</span>, don't install again. Unplug and plug back in, or click the ✕ at the top right of the box, then click <span class="pill">Connect and Flash MakerPulse</span> again and pick the port.</div></li>
     <li><h3>Pick your home Wi-Fi</h3>
       <ul>
         <li><b>Network:</b> click the ▼ and choose your home Wi-Fi.</li>
         <li><b>Password:</b> type your home Wi-Fi password.</li>
         <li>Click <span class="pill">Connect</span>, then wait for "Device connected to the network!".</li>
       </ul>
-      <div class="note"><b>Can't see your network?</b> It must be 2.4 GHz. Many home routers have both bands. Ask a parent which one is 2.4 GHz (its name may end in "-2.4G").</div></li>
+      <div class="note"><b>Can't see your network?</b> It must be 2.4 GHz. Many home routers have both bands. Check your router, or ask whoever manages the Wi-Fi, which one is 2.4 GHz (its name may end in "-2.4G").</div><figure class="shot"><img src="img/step6.jpg" alt="The Configure Wi-Fi box with the Network field and Connect button highlighted" width="420" height="360" loading="lazy"><figcaption>Pick your Wi-Fi, type the password, then click Connect.</figcaption></figure></li>
     <li><h3>Check it works, then unplug</h3>
       <p>Click <span class="pill">Visit Device</span> or <span class="pill">Skip</span>. The screen shows the time and weather once it is online. Then unplug it from the laptop and power it from any USB charger, using the kit cable (and the L connector on Version 2). It reconnects to your home Wi-Fi by itself.</p></li>
   </ol>
