@@ -65,6 +65,14 @@ details p{padding:0 0 16px;font-size:15px;color:var(--muted)}
 details p b{color:var(--ink)}
 footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
 .wide{border-top:1px solid var(--line)}
+.after{background:var(--ink);color:#fff;border-top:0}
+.after h2{color:#fff}
+.after .lead{color:#c9d0bf}
+.after .lead b{color:#fff}
+.after .part{background:#fff;color:var(--ink)}
+.after .card{color:var(--ink)}
+.after .card ul{color:var(--muted)}
+
 .shot{margin:16px 0 0}
 .shot img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .shot figcaption{margin-top:8px;font-size:13.5px;font-weight:500;color:var(--orange-text)}
@@ -89,7 +97,7 @@ footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
   <div class="tabs">
     <a href="#first-time">A · First-time setup</a>
     <a href="#home">B · Connect at home</a>
-    <a href="#settings">Settings page</a>
+    <a href="#settings">After setup: settings</a>
     <a href="#help">Something not working?</a>
   </div>
 </div></header>
@@ -182,13 +190,15 @@ footer{padding:40px 0 60px;text-align:center;font-size:13px;color:var(--muted)}
   </ol>
 </div></section>
 
-<section id="settings" class="wide"><div class="wrap">
-  <h2>Open your settings page at home</h2>
-  <p class="lead">MakerPulse runs its own little website. It only opens on a laptop or phone that is on the <b>same Wi-Fi</b> as MakerPulse.</p>
+<section id="settings" class="after"><div class="wrap">
+  <span class="part after-tag">After setup</span>
+  <h2>Your MakerPulse is running. Next: open its settings page.</h2>
+  <p class="lead">You're done with setup. This part is for later, whenever you want to change something, like the nickname, screen colours, brightness, night mode, timer presets or location.</p>
+  <p class="lead" style="margin-top:12px">MakerPulse runs its own little website. It only opens on a laptop or phone that is on the <b>same Wi-Fi</b> as MakerPulse.</p>
   <div class="two">
-    <div class="card"><h3>From MakerPulse itself</h3>
+    <div class="card"><h3>Easiest: from MakerPulse itself</h3>
       <ul><li>Tap the <b>Status</b> tab on the MakerPulse screen.</li><li>Read the <b>IP address</b>, for example 192.168.1.42.</li><li>Type it into the browser on any laptop or phone on the same Wi-Fi. No cable needed.</li></ul></div>
-    <div class="card"><h3>From the setup site</h3>
+    <div class="card"><h3>Or: from the setup site</h3>
       <ul><li>Plug in, open your setup site, click <span class="pill">Connect and Flash MakerPulse</span> and pick the port.</li><li>Click <span class="pill">Visit Device</span>.</li><li>No Visit Device? Unplug and replug, or click ✕ and connect again.</li></ul></div>
   </div>
 </div></section>
