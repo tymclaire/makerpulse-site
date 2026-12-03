@@ -282,6 +282,13 @@ footer a:hover{color:var(--orange-text)}
 .lead a,.note a{color:var(--orange-text);text-decoration-color:var(--blue)}
 #addmsg:empty{display:none}
 .needhelp{margin:18px 0 0;font-size:14px}.needhelp a{color:var(--orange-text);text-underline-offset:4px}
+.helpcard{margin:40px auto 0;max-width:600px;display:flex;align-items:center;justify-content:space-between;gap:18px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 24px;text-align:left;box-shadow:0 18px 40px -28px rgba(28,35,24,.35)}
+.helpcard .ht b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.helpcard .ht span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.helpcard .btn{flex:none;white-space:nowrap}
+.helpcard .btn i{font-style:normal;margin-left:4px;transition:transform .2s}
+.helpcard .btn:hover i{transform:translateX(4px)}
+@media(max-width:560px){.helpcard{flex-direction:column;align-items:stretch;text-align:center}.helpcard .btn{justify-content:center}}
 /* v3 */
 @media(prefers-reduced-motion:no-preference){.shopart img{animation:shin .35s ease}@keyframes shin{from{opacity:0}to{opacity:1}}}
 .hero .glow img.base,.sdev .base,.shopart img{filter:drop-shadow(0 16px 16px rgba(28,35,24,.16))}
@@ -459,7 +466,7 @@ body{padding-bottom:72px}
       <p class="eyebrow">Get started</p>
       <h2>Built your own, or updating yours? Flash and customise MakerPulse here.</h2>
       <a class="btn primary" href="https://theyoungmaker.github.io/MakerPulseV2/">Connect and flash MakerPulse</a>
-      <p class="needhelp"><a href="setup/">Need help? Read the setup guide</a></p>
+      <div class="helpcard"><div class="ht"><b>Need help setting up?</b><span>Follow the step-by-step guide, with pictures.</span></div><a class="btn ghost" href="setup/">Read the setup guide <i aria-hidden="true">→</i></a></div>
     </div>
   </div>
 </section>
