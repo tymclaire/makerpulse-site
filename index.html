@@ -501,8 +501,7 @@ body{padding-bottom:72px}
         </div>
         <div id="classbuy" hidden>
           <ul class="inc"><li><b>Teaching curriculum: S$200</b>, a one-time fee. A teaching guide for teachers, with lesson plans. Access to the slides is sent to you.</li><li><b>MakerPulse devices: S$59 each</b>, for as many students as you need, in the colours you choose.</li></ul>
-          <a class="btn primary" href="https://buy.stripe.com/aFaaEPawv5WZbxc5qMfnO01" target="_blank" rel="noopener">Buy curriculum + devices</a>
-          <p class="note">At checkout, choose how many devices you need. Set it to 0 if you only want the curriculum. Need a quote or an invoice first? <a href="https://wa.me/6590495455?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20MakerPulse%20with%20the%20teaching%20curriculum%20for%20my%20school%20or%20centre.">Ask on WhatsApp</a>.</p>
+          <p class="note">Pick your colour and how many devices you need, then add to cart. The curriculum is added for you. Need a quote or an invoice first? <a href="https://wa.me/6590495455?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20MakerPulse%20with%20the%20teaching%20curriculum%20for%20my%20school%20or%20centre.">Ask on WhatsApp</a>.</p>
         </div>
       </div>
     </div>
@@ -581,32 +580,39 @@ ways.forEach(w=>{
   b.onclick=()=>pick(w.id);const b2=b.cloneNode(true);b2.onclick=()=>pick(w.id);document.getElementById('shopSw').appendChild(b2);
 });
 
-const PRICE=59,PAYLINK='https://buy.stripe.com/bJecMX0VV2KN58Og5qfnO00';
+const PRICE=59,CUR=200,PAYLINK='https://buy.stripe.com/bJecMX0VV2KN58Og5qfnO00',CURLINK='https://buy.stripe.com/cNi4greMLdprcBg5qMfnO02';
+let withCur=false;try{withCur=localStorage.getItem('mpcur')==='1'}catch(e){}
 let cart=[],cur='slate';
 try{cart=JSON.parse(localStorage.getItem('mpcart')||'[]').filter(i=>ways.some(w=>w.id===i.id)&&i.qty>0)}catch(e){cart=[]}
 const money=n=>'S$'+n.toFixed(0);
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem('mpcart',JSON.stringify(cart))}catch(e){}}
+function save(){try{localStorage.setItem('mpcart',JSON.stringify(cart));localStorage.setItem('mpcur',withCur?'1':'0')}catch(e){}}
 function openCart(){$('cart').hidden=false;$('cartbg').hidden=false;$('cartx').focus()}
 function closeCart(){$('cart').hidden=true;$('cartbg').hidden=true;$('cartbtn').focus()}
 function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderCart(){
-  const n=cart.reduce((a,i)=>a+i.qty,0);$('cartn').textContent=n;
-  const L=$('cartlist');
-  if(!cart.length){L.innerHTML='<p class="empty">Your cart is empty. Pick a colour and add a MakerPulse.</p>';$('cartfoot').innerHTML='';return}
-  L.innerHTML=cart.map(i=>{const w=ways.find(x=>x.id===i.id);
+  const n=cart.reduce((a,i)=>a+i.qty,0);$('cartn').textContent=n+(withCur?1:0);
+  const L=$('cartlist');const curLine=withCur?'<div class="line"><div class="th" style="display:grid;place-items:center;font-size:26px">📘</div><div><h4>Teaching curriculum</h4><p class="meta2">Teaching guide + lesson plans. One-time fee. Slides access sent after purchase.</p><div class="row"><b>'+money(CUR)+'</b><button type="button" class="rm" data-rmcur="1">Remove</button></div></div></div>':'';
+  if(!cart.length&&!withCur){L.innerHTML='<p class="empty">Your cart is empty. Pick a colour and add a MakerPulse.</p>';$('cartfoot').innerHTML='';return}
+  L.innerHTML=curLine+cart.map(i=>{const w=ways.find(x=>x.id===i.id);
     return '<div class="line"><div class="th" style="--body:'+w.body+';--nm:'+w.nm+'">'+art(false)+'</div><div><h4>MakerPulse · '+esc(w.name)+'</h4><p class="meta2">'+money(PRICE)+' each</p><div class="row"><div class="q"><button type="button" data-d="-1" data-id="'+i.id+'" aria-label="One fewer">−</button><span>'+i.qty+'</span><button type="button" data-d="1" data-id="'+i.id+'" aria-label="One more">+</button></div><b>'+money(PRICE*i.qty)+'</b><button type="button" class="rm" data-rm="'+i.id+'">Remove</button></div></div></div>'}).join('');
-  const total=cart.reduce((a,i)=>a+i.qty*PRICE,0);
-  $('cartfoot').innerHTML='<div class="sub"><span>Subtotal</span><b>'+money(total)+'</b></div><a class="btn primary co" href="'+PAYLINK+'?prefilled_quantity='+n+'" target="_blank" rel="noopener">Check out</a><p class="note">Ships within Singapore. You choose your colour at checkout'+(cart.length>1?' (one colour per order, so check out again for the others)':'')+'.</p>';
+  const total=cart.reduce((a,i)=>a+i.qty*PRICE,0)+(withCur?CUR:0);
+  const B=(h,t,c)=>'<a class="btn primary co" href="'+h+'" target="_blank" rel="noopener">'+t+'</a>';
+  let btns;
+  if(withCur&&n>0)btns=B(CURLINK,'1. Pay for curriculum · '+money(CUR))+B(PAYLINK+'?prefilled_quantity='+n,'2. Pay for '+n+' device'+(n>1?'s':'')+' · '+money(n*PRICE))+'<p class="note">Two quick payments, one for the curriculum and one for the devices. Slides access is sent after the curriculum payment.</p>';
+  else if(withCur)btns=B(CURLINK,'Check out')+'<p class="note">Slides access is sent after purchase.</p>';
+  else btns=B(PAYLINK+'?prefilled_quantity='+n,'Check out');
+  $('cartfoot').innerHTML='<div class="sub"><span>Subtotal</span><b>'+money(total)+'</b></div>'+btns+'<p class="note">Ships within Singapore (devices). You choose your colour at checkout'+(cart.length>1?' (one colour per order, so check out again for the others)':'')+'.</p>';
 }
 function addToCart(id,q){const f=cart.find(i=>i.id===id);if(f)f.qty=Math.min(20,f.qty+q);else cart.push({id:id,qty:q});save();renderCart()}
 $('cartbtn').onclick=openCart;$('cartx').onclick=closeCart;$('cartbg').onclick=closeCart;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cart').hidden)closeCart()});
 $('qm').onclick=()=>{$('qty').value=Math.max(1,(+$('qty').value||1)-1)};
 $('qp').onclick=()=>{$('qty').value=Math.min(20,(+$('qty').value||1)+1)};
-$('add').onclick=()=>{const q=Math.max(1,Math.min(20,Math.round(+$('qty').value||1)));addToCart(cur,q);$('qty').value=1;const w=ways.find(x=>x.id===cur);$('addmsg').textContent=q+' × MakerPulse '+w.name+' added to your cart.';openCart()};
+$('add').onclick=()=>{if($('classbuy').hidden===false)withCur=true;const q=Math.max(1,Math.min(20,Math.round(+$('qty').value||1)));addToCart(cur,q);$('qty').value=1;const w=ways.find(x=>x.id===cur);$('addmsg').textContent=q+' × MakerPulse '+w.name+' added to your cart.';openCart()};
 $('cartlist').onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.d){const i=cart.find(x=>x.id===t.dataset.id);i.qty+=+t.dataset.d;if(i.qty<1)cart=cart.filter(x=>x!==i);if(i&&i.qty>20)i.qty=20;save();renderCart()}
+  else if(t.dataset.rmcur){withCur=false;save();renderCart()}
   else if(t.dataset.rm){cart=cart.filter(x=>x.id!==t.dataset.rm);save();renderCart()};};
 $('price').textContent=money(PRICE);
 renderCart();
@@ -642,7 +648,7 @@ renderCart();
 (function(){
   /* shop: device only or device + teaching curriculum */
   const btns=document.querySelectorAll('.plan');
-  function setPlan(p){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===p));const c=p==='class';document.getElementById('priceRow').hidden=c;document.getElementById('devicebuy').hidden=c;document.getElementById('classbuy').hidden=!c}
+  function setPlan(p){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.plan===p));const c=p==='class';document.getElementById('priceRow').hidden=c;$('add').textContent=c?'Add curriculum + devices to cart':'Add to cart';document.getElementById('classbuy').hidden=!c}
   btns.forEach(b=>b.addEventListener('click',()=>setPlan(b.dataset.plan)));
   document.querySelectorAll('a[href="#classroom"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setPlan('class');document.getElementById('shop').scrollIntoView({behavior:'smooth'})}));
   if(location.hash==='#classroom'){setPlan('class');setTimeout(()=>document.getElementById('shop').scrollIntoView(),50)}
